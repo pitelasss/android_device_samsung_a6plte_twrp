@@ -50,7 +50,8 @@ jobs:
           cp recovery.img $NAME.img
           tar -H ustar -cf $NAME.img.tar recovery.img
           rm recovery.img
-          echo "recovery image size: $(stat -c %s $NAME.img) bytes"
+          S=$(stat -c %s $NAME.img); echo "recovery image size: $S bytes (partition: 33554432)"
+          [ $S -le 33554432 ] || { echo "ERROR: image is larger than the 32 MiB RECOVERY partition"; exit 1; }
           sha256sum $NAME.img $NAME.img.tar | tee SHA256SUMS
       - name: Collect log
         if: always()

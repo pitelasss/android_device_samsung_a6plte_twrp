@@ -9,4 +9,4 @@
 Notes
 - The phone must show KG STATUS other than "Checking"/"Prenormal" and OEM unlock enabled, or Odin refuses custom binaries.
 - Encrypted /data (stock Samsung encryption) can't be decrypted; format data to use internal storage.
-- Recovery partition size still to be confirmed from the PIT (BOARD_RECOVERYIMAGE_PARTITION_SIZE).
+- RECOVERY partition: 32 MiB (A605G PIT). The workflow fails if the image is bigger.

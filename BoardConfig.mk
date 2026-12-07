@@ -24,9 +24,9 @@ BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom msm_rtb.filter=0x
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x02000000 --tags_offset 0x01e00000 --header_version 0
 
 # Partitions
-# Recovery partition size: set to the PIT value once known (stock recovery.img is 22.6 MB)
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 41943040
-BOARD_BOOTIMAGE_PARTITION_SIZE := 41943040
+# RECOVERY and BOOT are 32 MiB in the A605G PIT; keep 4 KiB free for the SEANDROIDENFORCE footer
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 33550336
+BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
 BOARD_FLASH_BLOCK_SIZE := 131072
 BOARD_HAS_LARGE_FILESYSTEM := true
 TARGET_USERIMAGES_USE_EXT4 := true
